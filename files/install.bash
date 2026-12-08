@@ -9,15 +9,15 @@ done
 DIR="$( cd -P "$( dirname "$SOURCE" )" && pwd )"
 cd $DIR
 
-echo -en "\e[00m"
+printf '\033[00m'
 
 #text modifications
-GREEN="\e[1;32m"
-LGREEN="\e[0;32m"
-RED="\e[1;31m"
-YEL="\e[0;33m"
-CYAN="\e[0;36m"
-CLEAN="\e[00m"
+GREEN=$'\033[1;32m'
+LGREEN=$'\033[0;32m'
+RED=$'\033[1;31m'
+YEL=$'\033[0;33m'
+CYAN=$'\033[0;36m'
+CLEAN=$'\033[00m'
 
 paths="../paths"
 files="."
@@ -65,7 +65,7 @@ listFiles(){
             state="$RED Not installed$CLEAN"
         fi
         printf "%-50s :   " "$i" 
-        echo -e "$state"
+        printf '%s\n' "$state"
     done
 }
 
